@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mini Spotify</title>
+  <style>
+    body {
+      background-color: #121212;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+    }
+    img.logo {
+      width: 120px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      margin-bottom: 10px;
+    }
+    select, button {
+      padding: 10px;
+      margin: 10px;
+      font-size: 16px;
+    }
+    audio {
+      width: 80%;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Spotify Logo -->
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAZGzTL011iyJZUnzy9T278kjLQmk9W0DMug&s" alt="Spotify Logo" class="logo">
+
+  <h1>🎧 Mini Spotify</h1>
+  <p>Select a language and song:</p>
+
+  <!-- Language Selector -->
+  <select id="language" onchange="loadSongs()">
+    <option value="english">English</option>
+    <option value="hindi">Hindi</option>
+    <option value="tamil">Tamil</option>
+  </select>
+
+  <!-- Song Selector -->
+  <select id="songList">
+    <!-- Songs will be loaded dynamically -->
+  </select>
+
+  <br>
+  <audio id="audioPlayer" controls>
+    <source src="" type="audio/mp3">
+    Your browser does not support the audio element.
+  </audio>
+
+  <br>
+  <button onclick="playSelected()">Play</button>
+
+  <script>
+    const songs = {
+      english: [
+        { name: "Shape of You", file: "https://open.spotify.com/track/7qiZfU4dY1lWllzX7mPBI.mp3" },
+        { name: "Blinding Lights", file: "https://open.spotify.com/track/0VjIjW4GlUZAMYd2vXMi3b.mp3" }
+      ],
+      hindi: [
+        { name: "Tum Hi Ho", file: "https://open.spotify.com/track/56zZ48jdyY2oDXHVnwg5Di.mp3" },
+        { name: "Kesariya", file: "https://open.spotify.com/track/6VBhH7CyP56BXjp8VsDFPZ.mp3" }
+      ],
+      tamil: [
+        { name: "Why This Kolaveri Di", file: "https://open.spotify.com/track/2VGs7EmaIxq96Wcog6DQOc.mp3" },
+        { name: "Vaathi Coming", file: "https://open.spotify.com/track/2BcPFQ7nrtUObgAs72xaac.mp3" }
+      ]
+    };
+
+    function loadSongs() {
+      const lang = document.getElementById('language').value;
+      const songList = document.getElementById('songList');
+      songList.innerHTML = '';
+      songs[lang].forEach(song => {
+        const option = document.createElement('option');
+        option.value = song.file;
+        option.textContent = song.name;
+        songList.appendChild(option);
+      });
+    }
+
+    function playSelected() {
+      const track = document.getElementById('songList').value;
+      const player = document.getElementById('audioPlayer');
+      player.src = track;
+      player.play();
+      
+    }
+
+    // Load default songs
+    loadSongs();
+  </script>
+</body>
+</html>
